@@ -93,6 +93,9 @@ const FOR_SALE = new Set([
   "welsdom-omega-oil-30ml",
   "welsdom-digestive-powder-30",
   "welsdom-weight-control-powder-30",
+  "caledon-chewy-chicken-sticks-4pk",
+  "inaba-churu-chicken-8pk",
+  "welsdom-joint-muscle-liquid-120ml",
 ]);
 
 /** Prices clear $8 profit and 40% after Doba cost, shipping, and 2.9% + $0.30. */

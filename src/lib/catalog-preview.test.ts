@@ -33,3 +33,23 @@ describe("vercel preview catalog", () => {
     assert.equal(hoodie?.price, 38.99);
   });
 });
+
+describe("part 2 replacements", () => {
+  const expected: Record<string, number> = {
+    "caledon-chewy-chicken-sticks-4pk": 73.99,
+    "inaba-churu-chicken-8pk": 47.99,
+    "pet-life-paci-plush-puppy-toy": 35.99,
+    "vevor-rolling-pet-carrier-grey": 76.99,
+    "yegbong-shampoo-conditioner-100ml": 18.99,
+    "welsdom-joint-muscle-liquid-120ml": 49.99,
+    "pet-life-moo-cifier-puppy-toy": 35.99,
+  };
+  for (const [slug, price] of Object.entries(expected)) {
+    it(`sells ${slug} at ${price}`, () => {
+      const product = previewOne(slug);
+      assert.equal(product?.price, price);
+      assert.equal(product?.stock, "in_stock");
+      assert.match(product?.image ?? "", /^https:\/\/image\.crov\.com\//);
+    });
+  }
+});
