@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Droplets, Leaf, PawPrint } from "lucide-react";
 import { PromoPopup } from "@/components/promo-popup";
+import { ChristmasLights } from "@/components/christmas-lights";
 import { VisitorGate } from "@/components/visitor-gate";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
@@ -84,7 +85,8 @@ function Home() {
     .filter((item) => item != null);
 
   return (
-    <main>
+    <main className="relative">
+      <ChristmasLights />
       {supplierNotes ? (
         <p className="border-b border-sage/40 bg-cream px-4 py-3 text-center text-sm text-ink">
           Checkout is open. US shipping from $6.95 (free at $75). State tax is calculated on Stripe
@@ -102,10 +104,10 @@ function Home() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="hero-scrim absolute inset-0" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#6b3418]/25 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#143026]/30 via-transparent to-transparent" />
         <div className="relative mx-auto flex min-h-[28rem] w-[min(100%-2rem,70rem)] flex-col justify-end pb-10 md:min-h-[36rem] md:pb-14">
           <p className="text-sm font-semibold tracking-widest text-[#f3d7b0] uppercase">
-            Happy Thanksgiving
+            Merry Christmas
           </p>
           <h1 className="mt-2 max-w-xl font-display text-4xl leading-tight font-medium tracking-tight text-paper md:text-5xl">
             Fresher water. Calmer days.
@@ -127,14 +129,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      <div className="-mt-4 flex justify-center px-4" aria-hidden>
-        <img
-          src="/season/leaf-garland.png"
-          alt=""
-          className="h-16 w-[min(100%,68rem)] object-contain md:h-24"
-        />
-      </div>
 
       <section className="mx-auto w-[min(100%-2rem,70rem)] py-14">
         <div className="grid gap-6 md:grid-cols-3">
@@ -223,11 +217,6 @@ function Home() {
           })}
         </div>
       </section>
-
-      <div className="mx-auto flex w-[min(100%-2rem,34rem)] items-end justify-center" aria-hidden>
-        <img src="/season/candle.png" alt="" className="h-32 w-auto sm:h-40" />
-        <img src="/season/pumpkins.png" alt="" className="-ml-6 h-36 w-auto sm:-ml-8 sm:h-44" />
-      </div>
 
       <section className="relative isolate pb-14">
         <img
