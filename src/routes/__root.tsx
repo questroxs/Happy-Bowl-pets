@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { WaitlistSheet } from "@/components/waitlist-sheet";
 import { NotifyDialog } from "@/components/notify-dialog";
 import { CartSheet } from "@/components/cart-sheet";
+import { MaintenanceScreen, SITE_MAINTENANCE } from "@/components/maintenance";
+import { PromoPopup } from "@/components/promo-popup";
 import { ShopifyBridge } from "@/components/shopify-bridge";
 import { isSupplierHost } from "@/lib/public-host";
 import { SupplierNotesProvider } from "@/lib/supplier-notes";
@@ -33,12 +35,14 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
+      { title: SITE_MAINTENANCE ? "Be back soon | Happy Bowl Pets Co." : APP_NAME },
       {
         name: "description",
-        content:
-          "Happy Bowl Pets Co. — quiet stainless fountains, calmer mealtimes, and thoughtful extras for dogs and cats.",
+        content: SITE_MAINTENANCE
+          ? "Happy Bowl Pets Co. is down for a maintenance upgrade. Be back soon. Stay tuned."
+          : "Happy Bowl Pets Co. — quiet stainless fountains, calmer mealtimes, and thoughtful extras for dogs and cats.",
       },
+      ...(SITE_MAINTENANCE ? [{ name: "robots", content: "noindex" }] : []),
       { name: "theme-color", content: "#f4efe6" },
       {
         name: "google-site-verification",
@@ -67,24 +71,34 @@ function RootLayout() {
         <HeadContent />
       </head>
       <body className="min-h-screen bg-sand text-ink">
-        <PreviewHostBridge />
-        <SupplierNotesProvider value={supplierNotes}>
-          <AuthProvider>
-            <SiteHeader />
-            <Outlet />
-            <SiteFooter />
-            <WaitlistSheet />
-            <CartSheet />
-            <NotifyDialog />
-            <ShopifyBridge />
-            <Toaster
-              position="bottom-center"
-              toastOptions={{
-                className: "font-sans",
-              }}
-            />
-          </AuthProvider>
-        </SupplierNotesProvider>
+        {SITE_MAINTENANCE ? (
+          <>
+            <MaintenanceScreen />
+            <PromoPopup />
+            <Toaster position="bottom-center" toastOptions={{ className: "font-sans" }} />
+          </>
+        ) : (
+          <>
+            <PreviewHostBridge />
+            <SupplierNotesProvider value={supplierNotes}>
+              <AuthProvider>
+                <SiteHeader />
+                <Outlet />
+                <SiteFooter />
+                <WaitlistSheet />
+                <CartSheet />
+                <NotifyDialog />
+                <ShopifyBridge />
+                <Toaster
+                  position="bottom-center"
+                  toastOptions={{
+                    className: "font-sans",
+                  }}
+                />
+              </AuthProvider>
+            </SupplierNotesProvider>
+          </>
+        )}
         <Scripts />
       </body>
     </html>
