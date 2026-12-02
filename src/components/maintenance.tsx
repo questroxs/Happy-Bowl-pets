@@ -1,6 +1,6 @@
 import { LogoMark } from "@/components/logo";
 
-export const SITE_MAINTENANCE = false;
+export const SITE_MAINTENANCE = true;
 
 export function MaintenanceScreen() {
   return (
